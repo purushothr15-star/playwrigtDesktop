@@ -1,0 +1,14 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "https://rahulshettyacademy.com",
+      "localStorage": [
+        {
+          "name": "token",
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODk2ZTc0NTZmNTg1ZWI2MGQ2OWNlMTIiLCJ1c2VyRW1haWwiOiJwdXJ1c2hvdGguci4xNUBnbWFpbC5jb20iLCJ1c2VyTW9iaWxlIjo5NzkwODY4MTk0LCJ1c2VyUm9sZSI6ImN1c3RvbWVyIiwiaWF0IjoxNzkzNDMwMTYyLCJleHAiOjE4MjQ5ODc3NjJ9.Lb-cWsIRf_T6pezIarlsSBptRwOaKElkHPDDSn4DqEU"
+        }
+      ]
+    }
+  ]
+}
