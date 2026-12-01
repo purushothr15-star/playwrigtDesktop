@@ -1,3 +1,5 @@
+{}
+
 class APIUtils {
 
    
@@ -36,6 +38,7 @@ class APIUtils {
         const orderResJson = await orderResponse.json();
         const orderID = orderResJson.orders[0];
         response.orderid = orderID;
+        return response;
     }
 }
 
