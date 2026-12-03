@@ -15,7 +15,7 @@ class OrderPage {
         //console.log(await cvv.count());
         await cvv.fill(cvvNum);
         await this.page.locator('.title').filter({ hasText: 'Name on Card ' }).locator('+input').fill(name);
-        this.selectCountry(text, contry);
+        await this.selectCountry(text, contry);
     }
 
 
@@ -28,10 +28,13 @@ class OrderPage {
         const count = await buttons.count();
         console.log(count);
         for (let i = 0; i < count; i++) {
-            const value = await buttons.nth(i).locator('span').textContent();
-            const valueTrimed = value.trim().toLowerCase();
+            const value = await buttons.nth(i).locator('span')
+            const textValue = await value.textContent();
+            const valueTrimed = textValue.trim().toLowerCase();
             if (valueTrimed === contry.toLowerCase()) {
                 await buttons.nth(i).click();
+                //await expect(dropDwnList).not.toBeVisible();
+
                 break;
             }
             else {
@@ -42,12 +45,8 @@ class OrderPage {
 
     //placeOrder
     async placeOrder() {
-        await this.placeOrderBtn.waitFor();
+        
         await this.placeOrderBtn.click();
-        await this.page.screenshot({
-            path: 'afterPlaceOrder.png',
-            fullPage: true
-        });
         await expect(await this.succesMessage).toContainText('Thankyou for the order.');
     }
 
