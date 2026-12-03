@@ -1,9 +1,12 @@
+const { expect } = require('@playwright/test')
+
 
 class OrderPage {
     constructor(page) {
         this.page = page;
         this.cntryDropDown = this.page.getByPlaceholder('Select Country');
         this.placeOrderBtn = this.page.locator('.btnn.action__submit');
+        this.succesMessage = this.page.locator('.hero-primary');
     }
 
     async fillOrderDeatils(cvvNum, name, text, contry) {
@@ -38,9 +41,14 @@ class OrderPage {
     }
 
     //placeOrder
-    async placeOrder(){
-        await  this.placeOrderBtn.click();
-        await this.page.getByText(' Thankyou for the order. ').waitFor({state:'visible', timeout:10000})
+    async placeOrder() {
+        await this.placeOrderBtn.waitFor();
+        await this.placeOrderBtn.click();
+        await this.page.screenshot({
+            path: 'afterPlaceOrder.png',
+            fullPage: true
+        });
+        await expect(await this.succesMessage).toContainText('Thankyou for the order.');
     }
 
 }

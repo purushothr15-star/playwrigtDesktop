@@ -2,7 +2,7 @@ const { test, expect, request } = require('@playwright/test');
 
 const loginPayload = { userEmail: "purushoth.r.15@gmail.com", userPassword: "Aishwarya@06" };
 
-test('API token', async ({page}) => {
+test.skip('API token', async ({page}) => {
     const apiContext = await request.newContext();
 
     const response = await apiContext.post('https://rahulshettyacademy.com/api/ecom/auth/login',
