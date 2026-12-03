@@ -21,9 +21,14 @@ export default defineConfig(
     If you're already using other reporters, add them to this array.
     */
     retries: 2,
+    use: {
+      trace: 'retain-on-failure',
+      screenshot: 'only-on-failure',
+      video: 'retain-on-failure'
+    },
     reporter: [
-    ["html", { open: "never" }],
-    ["@azure/playwright/reporter"],
+      ["html", { open: "never" }],
+      ["@azure/playwright/reporter"],
     ],
   }
 );
