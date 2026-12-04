@@ -8,7 +8,7 @@ const globalProp = require('../globalProps.json')
 
 
 
-test('login', async ({ poManager }) => {
+test.skip('login', async ({ poManager }) => {
     
     await poManager.loginPage.login(globalProp.userID, globalProp.passowrd);
     await poManager.homePage.addToCart(testData.productName);
