@@ -27,7 +27,7 @@ export default defineConfig(
       video: 'retain-on-failure'
     },
     reporter: [
-      ["html", { open: "never" }],
+      ["html"],
       ["@azure/playwright/reporter"],
     ],
   }
