@@ -13,3 +13,5 @@ test('alert', async ({page})=>{
     await page.locator(`[onclick='alertbox()']`).click();
     await page.pause();
 })
+
+//test run
